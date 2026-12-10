@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case n=1 is included and the normalization is imposed at coefficient zero for every witness.",
+      "clause": "series_existence",
+      "conclusion": "For every admissible n the target requires an integral formal power series realizing the normalized metallic solution.",
+      "definitions": "The existential witness has type PowerSeries ℤ and satisfies IsMetallic n, which combines the normalization and defining equation.",
+      "dependencies": "The existence clause uses the Mathlib type PowerSeries ℤ and the local predicate IsMetallic.",
+      "hypotheses": "The only condition on the parameter at this point is 1 ≤ n. The existence clause precedes the shift hypotheses.",
+      "nonvacuity": "The explicit existence conjunct supplies a witness before the conditional clause quantifies over normalized series.",
+      "quantifiers": "Lean quantifies over every natural n and assumes 1 ≤ n, which represents the positive integers in the source.",
+      "scope_and_credit": "The paper defines its integer-coefficient series on page 2 and gives the normalized expansion after (2.13) on page 10. The target makes this defining existence explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the q-integer is the single term one. Extracting constant coefficients gives f₀=1.",
+      "clause": "metallic_equation",
+      "conclusion": "The term X times Φ squared plus the stated linear coefficient times Φ equals one, with the sign of the q-integer term preserved.",
+      "definitions": "PowerSeries.X is the indeterminate q. The sum over Finset.range n consists of q-powers with exponents 0 through n−1.",
+      "dependencies": "The quadratic uses multiplication, powers, addition and subtraction in Mathlib formal power series over ℤ.",
+      "hypotheses": "The series is in PowerSeries ℤ and is required to have constant coefficient one alongside the displayed quadratic equation.",
+      "nonvacuity": "The paper gives an integral series with this equation, and the linear coefficient has constant coefficient one, which also yields uniqueness by subtraction.",
+      "quantifiers": "For each positive n, the same equation and normalization apply to the existential witness and every series in the universal branch.",
+      "scope_and_credit": "The q-integer appears with (1.2) on page 2. Han and Pedon give the same defining equation as (2.13) on page 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero the matrix is indexed by Fin 0 and its determinant is one. At size one the only entry is f_ℓ.",
+      "clause": "shifted_determinants",
+      "conclusion": "The Lean determinant is that of the same j-by-j array in equation (1.4), with its empty determinant convention.",
+      "definitions": "The matrix entry at row a and column b is the coefficient of degree ℓ+a+b. The determinant is computed over ℤ.",
+      "dependencies": "The definition uses PowerSeries.coeff from Mathlib and Matrix.det on finite index types.",
+      "hypotheses": "The definition applies at every nonnegative shift and size. The bound ℓ≥n+3 applies when the conjecture invokes it.",
+      "nonvacuity": "The finite matrix and determinant are defined for all input series and indices, including when some matrix entries are zero.",
+      "quantifiers": "The definition accepts a power series and arbitrary natural shift ℓ and size j. Both matrix indices range over Fin j.",
+      "scope_and_credit": "Equations (1.4) and (1.5) on page 2 give the shifted matrix and empty value used by Han and Pedon.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest shift ℓ=n+3 is included. At n=1 the odd branch yields ρ=8, and at n=2 the even branch yields ρ=12.",
+      "clause": "shift_and_period",
+      "conclusion": "The local value ρ is the period specified in the conjecture and provides the size of the indexing type for its polynomial family.",
+      "definitions": "Lean tests parity by n % 2 = 0. The two branches compute 2n(n+1) for even n and 4n(n+1) for odd n.",
+      "dependencies": "The period uses natural number arithmetic and the next clause uses it to form the finite residue type Fin ρ.",
+      "hypotheses": "The branch assumes IsMetallic n Φ, the ambient positivity of n, and the inclusive inequality n+3≤ℓ.",
+      "nonvacuity": "The existence conjunct gives an admissible Φ, the shift n+3 is admissible, and either parity branch yields positive ρ.",
+      "quantifiers": "Following the existence conjunct the target quantifies over every normalized Φ and then every natural shift ℓ at least n+3.",
+      "scope_and_credit": "The threshold and both parity branches are the ones stated in Conjecture C on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer argument z includes negative integers and zero, and integer-valuedness holds for both endpoint residues.",
+      "clause": "integer_valued_family",
+      "conclusion": "For every integer input z the evaluation Polynomial.eval (z : ℚ) (Q r) lies in the image of the integer cast.",
+      "definitions": "A family is a function from Fin ρ to Polynomial ℚ. The rational evaluation of each Q at an integer is identified with the rational cast of an integer witness.",
+      "dependencies": "Polynomial ℚ and Polynomial.eval supply rational coefficients and rational evaluation, with the canonical integer cast used for the witness.",
+      "hypotheses": "The residue belongs to the full finite range 0 through ρ−1 and the outer assumptions fix an admissible parameter, series and shift.",
+      "nonvacuity": "The positive period supplies residues, and integer-valuedness is an explicit obligation on the same family that realizes the determinant equalities.",
+      "quantifiers": "Once n, Φ and ℓ are fixed, one family exists, with the integer-value condition quantified for every residue and every integer argument.",
+      "scope_and_credit": "The sentence beginning “More precisely” in Conjecture C specifies rational polynomials taking integer values on the integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the equality holds at the first size r in the residue. In particular r=m=0 gives Q at zero equal to one in residue zero.",
+      "clause": "residue_equality",
+      "conclusion": "At every such size the shifted determinant equals the rational polynomial evaluation Q r at the natural argument m.",
+      "definitions": "The value r.val is the natural representative, the determinant size is r.val + m * ρ, and the determinant is cast to ℚ for comparison.",
+      "dependencies": "The equality uses the local shiftedHankel definition and Mathlib polynomial evaluation in ℚ.",
+      "hypotheses": "The residue is at least zero and below the prescribed period, while m is any nonnegative integer.",
+      "nonvacuity": "Residue zero and evaluation index zero are admissible for every positive period, so the formula has a required initial evaluation.",
+      "quantifiers": "The equality holds for every r in Fin ρ and every m in ℕ, with the previously chosen polynomial family independent of m.",
+      "scope_and_credit": "The last display of Conjecture C on page 6 is the same identity with the index r+mρ and the argument m.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is defined at index zero and equals one for every normalized series.",
+      "clause": "formal_series_ring",
+      "conclusion": "The quadratic identity is an equality in PowerSeries ℤ and therefore expresses coefficientwise equality.",
+      "definitions": "PowerSeries ℤ is the ring of formal power series with integer coefficients, written ℤ[[q]] in the frozen manuscript.",
+      "dependencies": "The Mathlib power series import provides the ring operations, the constant coefficient and the indeterminate used by IsMetallic.",
+      "hypotheses": "The assumptions use a formal indeterminate q, with the constant coefficient and quadratic imposed in the same ring.",
+      "nonvacuity": "The integral Taylor expansion of the q-metallic number in (1.3) supplies a formal series in this ring.",
+      "quantifiers": "The ambient ring for the defining equation is fixed for each metallic parameter and every series governed by the statement.",
+      "scope_and_credit": "Page 2 states the formal power series ring and page 10 uses the same series in equation (2.13).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b80b70c01bb27208c1e3b89d83f0353367b083fef299376d802dd88467685b50",
+  "repository": "lean4human/L4H-20261210-083751-7024-HanPedonConjectureCMetallicHankelQuasipolynomial",
+  "reviewer_operation": "site-review-COEenZxuakIK6Z3fWV56X6Z7ELuPYuRyfyq7BLwkusA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states existence of the normalized integral metallic series and the defining equation, both Hankel conventions, the inclusive higher-shift bound, both parity branches, integer-valuedness over ℤ and the identity in every residue from m=0. These clauses account for Conjecture C on page 6 and its defining data on pages 2 and 10. The Lean target includes each obligation in the same direction, with the existence of the source series made explicit.",
+  "source_digest": "d5841176a28e8e978a50ad1d28ab26772282b140381b8c2010854662bd35e462",
+  "target_id": "proposition"
+}

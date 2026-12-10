@@ -24,6 +24,30 @@
           "value": "该猜想用 $\\rho_n$ 个有理系数多项式描述每个高移位的整个行列式序列，每个余数类对应一个多项式。每个多项式从该类的首项起给出行列式的值，并在所有整数点取整数值。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds are inclusive at n=1, ℓ=n+3, r=0 and m=0. The residue ρ−1 is included, and at r=m=0 the determinant on Fin 0 equals one. Integer-valuedness also covers negative inputs.",
+        "correspondence": {
+          "conclusion": "For each positive n a normalized series exists. For each such series and admissible shift a family indexed by Fin ρ gives a rational polynomial for each residue, with integer values on all integer inputs and the prescribed determinant equality at every natural input.",
+          "correspondence": "The coefficient of the linear term has constant coefficient one, so the difference of any two solutions is annihilated by a series with constant coefficient one, which is a unit. This identifies all normalized integral solutions with the series defined in the paper.",
+          "definitions": "Equations (1.2)–(1.3) on page 2 and (2.13) with its expansion on page 10 identify the normalized metallic series. Equations (1.4)–(1.5) define the determinant with coefficient index ℓ+a+b and set the size-zero value to one.",
+          "hypotheses": "The parameter n is positive and the natural shift ℓ is at least n+3. Every series in the universal branch satisfies the stated normalization and quadratic over the integer formal power series ring.",
+          "reviewer": "site-review-COEenZxuakIK6Z3fWV56X6Z7ELuPYuRyfyq7BLwkusA",
+          "scope": "The claims cover Conjecture C as posed on page 6. Theorem B at shift n+2 and the unboundedness conjecture recalled immediately before C have their own statements and source positions.",
+          "source_statement": "Conjecture C on page 6 quantifies over every positive metallic parameter and shift at least n+3. It gives the parity-dependent period, the integer-valued rational polynomial family, and the equality in every residue for every nonnegative evaluation index."
+        },
+        "dependencies": "The frozen target imports Mathlib for formal power series, determinant and rational polynomial evaluation. The separate proof citation uses the fixed TrureTuring theorem and the corresponding definitions from that revision.",
+        "domains": "Lean uses natural numbers for the positive parameter, shift, size and evaluation index. Residues lie in Fin ρ, series and determinant entries have integer coefficients, and evaluation is over the rationals with integer inputs and witnesses for integer-valuedness.",
+        "evidence": {
+          "audit_sha256": "ff9cdd29abb7695ad724f4588ff5c0bb63bf9ba5be012ae30d83c9debe1aaee9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b80b70c01bb27208c1e3b89d83f0353367b083fef299376d802dd88467685b50"
+        },
+        "nonvacuity": "The existence conjunct provides a series for every admissible parameter. The shift n+3 is always available, and ρ is positive for positive n, so each family has a residue zero at which the first term is evaluated.",
+        "preparer": "site-publication-a7b3c69a6a38f4d9e337d453a3fc3437c4a51c99",
+        "reviewer": "site-review-COEenZxuakIK6Z3fWV56X6Z7ELuPYuRyfyq7BLwkusA",
+        "source_sha256": "d5841176a28e8e978a50ad1d28ab26772282b140381b8c2010854662bd35e462",
+        "target_digest": "ae13e6c8a10b10d725047ed7d5b06ae56fb7c877f751a656727495bd5c1e8910"
+      },
       "source": {
         "authors": [
           "Guo-Niu Han",
@@ -35,7 +59,7 @@
         "revision": "a7b3c69a6a38f4d9e337d453a3fc3437c4a51c99",
         "sha256": "d5841176a28e8e978a50ad1d28ab26772282b140381b8c2010854662bd35e462"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae13e6c8a10b10d725047ed7d5b06ae56fb7c877f751a656727495bd5c1e8910"
     }
   }
