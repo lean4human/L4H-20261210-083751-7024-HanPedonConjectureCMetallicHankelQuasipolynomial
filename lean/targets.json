@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083751-7024-HanPedonConjectureCMetallicHankelQuasipolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, there exists an integral formal power series $\\Phi(q)=\\sum_{i\\ge0}f_iq^i$ with $f_0=1$ satisfying the quadratic equation for the $n$-th $q$-metallic number.\n\n$$\nq\\Phi(q)^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi(q)=1,\n\\qquad [n]_q=\\sum_{i=0}^{n-1}q^i.\n$$\n\nFor a series $\\Phi$ and nonnegative integers $\\ell,j$, define the shifted Hankel determinants from its coefficients.\n\n$$\n\\Delta_j^{(\\ell)}(\\Phi)=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\n\\qquad \\Delta_0^{(\\ell)}(\\Phi)=1.\n$$\n\nFor every such normalized series and every integer shift $\\ell\\ge n+3$, put\n\n$$\n\\rho_n=\\begin{cases}\n2n(n+1), & n\\text{ even},\\\\\n4n(n+1), & n\\text{ odd}.\n\\end{cases}\n$$\n\nThere exists a family $(Q_{\\ell,r})_{0\\le r<\\rho_n}$ of polynomials in $\\mathbb{Q}[X]$. Each $Q_{\\ell,r}$ takes integer values at every integer argument. For every residue $0\\le r<\\rho_n$ and every integer $m\\ge0$,\n\n$$\n\\Delta_{r+m\\rho_n}^{(\\ell)}(\\Phi)=Q_{\\ell,r}(m).\n$$",
+          "title": "Han–Pedon Conjecture C on quasipolynomiality of higher-shift Hankel determinants of q-metallic numbers",
+          "value": "The conjecture describes the whole determinant sequence at each higher shift by $\\rho_n$ rational polynomials, one for each residue class. Each polynomial gives the determinants from the first index in its class and takes integer values throughout $\\mathbb{Z}$."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，存在整系数形式幂级数 $\\Phi(q)=\\sum_{i\\ge0}f_iq^i$，其常数项 $f_0=1$，并满足第 $n$ 个 $q$-金属数的二次方程。\n\n$$\nq\\Phi(q)^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi(q)=1,\n\\qquad [n]_q=\\sum_{i=0}^{n-1}q^i.\n$$\n\n给定级数 $\\Phi$ 及非负整数 $\\ell,j$，用级数系数定义移位 Hankel 行列式。\n\n$$\n\\Delta_j^{(\\ell)}(\\Phi)=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\n\\qquad \\Delta_0^{(\\ell)}(\\Phi)=1.\n$$\n\n对每个满足上述归一化条件的级数和每个整数移位 $\\ell\\ge n+3$，令\n\n$$\n\\rho_n=\\begin{cases}\n2n(n+1), & n\\text{ 为偶数},\\\\\n4n(n+1), & n\\text{ 为奇数}.\n\\end{cases}\n$$\n\n存在一族多项式 $(Q_{\\ell,r})_{0\\le r<\\rho_n}$，各项均属于 $\\mathbb{Q}[X]$。每个 $Q_{\\ell,r}$ 在所有整数点的取值均为整数。对每个余数 $0\\le r<\\rho_n$ 和每个整数 $m\\ge0$，都有\n\n$$\n\\Delta_{r+m\\rho_n}^{(\\ell)}(\\Phi)=Q_{\\ell,r}(m).\n$$",
+          "title": "Han–Pedon 猜想 C：q-金属数高移位 Hankel 行列式的拟多项式性",
+          "value": "该猜想用 $\\rho_n$ 个有理系数多项式描述每个高移位的整个行列式序列，每个余数类对应一个多项式。每个多项式从该类的首项起给出行列式的值，并在所有整数点取整数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Guo-Niu Han",
+          "Emmanuel Pedon"
+        ],
+        "locator": "§1, Conjecture C, p. 6. The shifted and empty Hankel determinants are defined in (1.4)–(1.5), p. 2. See (1.2)–(1.3), p. 2, and (2.13) with the following expansion, p. 10, for the q-integer and the normalized q-metallic series.",
+        "path": "README.md",
+        "prior_credit": "Guo-Niu Han and Emmanuel Pedon pose Conjecture C on p. 6. TrureTuring proves the full conjecture in D5.S3.Combinatorics.MetallicHankel.MetallicHankelResiduePolynomials.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "a7b3c69a6a38f4d9e337d453a3fc3437c4a51c99",
+        "sha256": "d5841176a28e8e978a50ad1d28ab26772282b140381b8c2010854662bd35e462"
+      },
+      "state": "preparing",
+      "target_digest": "ae13e6c8a10b10d725047ed7d5b06ae56fb7c877f751a656727495bd5c1e8910"
+    }
+  }
 }
