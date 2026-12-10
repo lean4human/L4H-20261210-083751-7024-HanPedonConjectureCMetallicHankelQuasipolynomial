@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, there exists an integral formal power series $\\Phi(q)=\\sum_{i\\ge0}f_iq^i$ with $f_0=1$ satisfying the quadratic equation for the $n$-th $q$-metallic number.",
+      "id": "series_existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∃ Φ : PowerSeries ℤ, IsMetallic n Φ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nq\\Phi(q)^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi(q)=1,\n\\qquad [n]_q=\\sum_{i=0}^{n-1}q^i.\n$$",
+      "id": "metallic_equation",
+      "lean_fragment": "noncomputable def HanPedonMetallicHankelQuasipolynomial.linearCoeff (n : ℕ) : PowerSeries ℤ :=\n  (1 + X ^ n) * (1 - X) - X * ∑ i ∈ Finset.range n, X ^ i\n\ndef HanPedonMetallicHankelQuasipolynomial.IsMetallic (n : ℕ) (Φ : PowerSeries ℤ) : Prop :=\n  PowerSeries.constantCoeff Φ = 1 ∧\n    X * Φ ^ 2 + HanPedonMetallicHankelQuasipolynomial.linearCoeff n * Φ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a series $\\Phi$ and nonnegative integers $\\ell,j$, define the shifted Hankel determinants from its coefficients.\n\n$$\n\\Delta_j^{(\\ell)}(\\Phi)=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\n\\qquad \\Delta_0^{(\\ell)}(\\Phi)=1.\n$$",
+      "id": "shifted_determinants",
+      "lean_fragment": "noncomputable def HanPedonMetallicHankelQuasipolynomial.shiftedHankel\n    (Φ : PowerSeries ℤ) (ℓ j : ℕ) : ℤ :=\n  (Matrix.of fun a b : Fin j => PowerSeries.coeff (ℓ + a + b) Φ).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such normalized series and every integer shift $\\ell\\ge n+3$, put\n\n$$\n\\rho_n=\\begin{cases}\n2n(n+1), & n\\text{ even},\\\\\n4n(n+1), & n\\text{ odd}.\n\\end{cases}\n$$",
+      "id": "shift_and_period",
+      "lean_fragment": "    ∀ Φ : PowerSeries ℤ, IsMetallic n Φ →\n      ∀ ℓ : ℕ, n + 3 ≤ ℓ →\n        let ρ : ℕ := if n % 2 = 0 then 2 * n * (n + 1) else 4 * n * (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists a family $(Q_{\\ell,r})_{0\\le r<\\rho_n}$ of polynomials in $\\mathbb{Q}[X]$. Each $Q_{\\ell,r}$ takes integer values at every integer argument.",
+      "id": "integer_valued_family",
+      "lean_fragment": "        ∃ Q : Fin ρ → Polynomial ℚ,\n          (∀ r : Fin ρ, ∀ z : ℤ, ∃ w : ℤ,\n            Polynomial.eval (z : ℚ) (Q r) = (w : ℚ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every residue $0\\le r<\\rho_n$ and every integer $m\\ge0$,\n\n$$\n\\Delta_{r+m\\rho_n}^{(\\ell)}(\\Phi)=Q_{\\ell,r}(m).\n$$",
+      "id": "residue_equality",
+      "lean_fragment": "          ∀ r : Fin ρ, ∀ m : ℕ,\n            (shiftedHankel Φ ℓ (r.val + m * ρ) : ℚ) =\n              Polynomial.eval (m : ℚ) (Q r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quadratic equation is interpreted in the ring $\\mathbb{Z}[[q]]$ of formal power series.",
+      "id": "formal_series_ring",
+      "lean_fragment": "def HanPedonMetallicHankelQuasipolynomial.IsMetallic (n : ℕ) (Φ : PowerSeries ℤ) : Prop :=\n  PowerSeries.constantCoeff Φ = 1 ∧\n    X * Φ ^ 2 + HanPedonMetallicHankelQuasipolynomial.linearCoeff n * Φ = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7b3c69a6a38f4d9e337d453a3fc3437c4a51c99",
+  "reading": {
+    "en": {
+      "contribution": "The target states the existence of the normalized integral series and describes every higher-shift sequence by a rational polynomial in each residue class, valid from its first index and integer-valued on all integer inputs.",
+      "credit": "Guo-Niu Han and Emmanuel Pedon posed Conjecture C in arXiv:2610.36132v1, section 1, page 6. TrureTuring supplies the formal proof in MetallicHankelResiduePolynomials.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Han and Pedon proved periodicity or antiperiodicity with a finite value set at shift n+2 in Theorem B. Conjecture C asks for a residue-by-residue description of the determinant sequences at all higher shifts.",
+      "statement": "For every integer $n\\ge 1$, there exists an integral formal power series $\\Phi(q)=\\sum_{i\\ge0}f_iq^i$ with $f_0=1$ satisfying the quadratic equation for the $n$-th $q$-metallic number.\n\n$$\nq\\Phi(q)^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi(q)=1,\n\\qquad [n]_q=\\sum_{i=0}^{n-1}q^i.\n$$\n\nFor a series $\\Phi$ and nonnegative integers $\\ell,j$, define the shifted Hankel determinants from its coefficients.\n\n$$\n\\Delta_j^{(\\ell)}(\\Phi)=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\n\\qquad \\Delta_0^{(\\ell)}(\\Phi)=1.\n$$\n\nFor every such normalized series and every integer shift $\\ell\\ge n+3$, put\n\n$$\n\\rho_n=\\begin{cases}\n2n(n+1), & n\\text{ even},\\\\\n4n(n+1), & n\\text{ odd}.\n\\end{cases}\n$$\n\nThere exists a family $(Q_{\\ell,r})_{0\\le r<\\rho_n}$ of polynomials in $\\mathbb{Q}[X]$. Each $Q_{\\ell,r}$ takes integer values at every integer argument. For every residue $0\\le r<\\rho_n$ and every integer $m\\ge0$,\n\n$$\n\\Delta_{r+m\\rho_n}^{(\\ell)}(\\Phi)=Q_{\\ell,r}(m).\n$$",
+      "title": "Han–Pedon Conjecture C on quasipolynomiality of higher-shift Hankel determinants of q-metallic numbers"
+    },
+    "zh": {
+      "contribution": "目标包含归一化整系数幂级数的存在性，并要求每个高移位的每个余数类都有有理系数多项式，从该类首项起给出行列式的值，且在所有整数点取整数值。",
+      "credit": "Guo-Niu Han 和 Emmanuel Pedon 在 arXiv:2610.36132v1 第 1 节第 6 页提出猜想 C。TrureTuring 在提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中给出形式证明 MetallicHankelResiduePolynomials.result。",
+      "motivation": "Han 与 Pedon 在定理 B 中证明了移位 n+2 时的周期性或反周期性与有限取值。猜想 C 询问更高移位时各余数类的行列式序列有怎样的结构。",
+      "statement": "对每个整数 $n\\ge 1$，存在整系数形式幂级数 $\\Phi(q)=\\sum_{i\\ge0}f_iq^i$，其常数项 $f_0=1$，并满足第 $n$ 个 $q$-金属数的二次方程。\n\n$$\nq\\Phi(q)^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi(q)=1,\n\\qquad [n]_q=\\sum_{i=0}^{n-1}q^i.\n$$\n\n给定级数 $\\Phi$ 及非负整数 $\\ell,j$，用级数系数定义移位 Hankel 行列式。\n\n$$\n\\Delta_j^{(\\ell)}(\\Phi)=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\n\\qquad \\Delta_0^{(\\ell)}(\\Phi)=1.\n$$\n\n对每个满足上述归一化条件的级数和每个整数移位 $\\ell\\ge n+3$，令\n\n$$\n\\rho_n=\\begin{cases}\n2n(n+1), & n\\text{ 为偶数},\\\\\n4n(n+1), & n\\text{ 为奇数}.\n\\end{cases}\n$$\n\n存在一族多项式 $(Q_{\\ell,r})_{0\\le r<\\rho_n}$，各项均属于 $\\mathbb{Q}[X]$。每个 $Q_{\\ell,r}$ 在所有整数点的取值均为整数。对每个余数 $0\\le r<\\rho_n$ 和每个整数 $m\\ge0$，都有\n\n$$\n\\Delta_{r+m\\rho_n}^{(\\ell)}(\\Phi)=Q_{\\ell,r}(m).\n$$",
+      "title": "Han–Pedon 猜想 C：q-金属数高移位 Hankel 行列式的拟多项式性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083751-7024-HanPedonConjectureCMetallicHankelQuasipolynomial",
+  "review_scope": {
+    "boundary_cases": "The bounds are inclusive at n=1, ℓ=n+3, r=0 and m=0. The residue ρ−1 is included, and at r=m=0 the determinant on Fin 0 equals one. Integer-valuedness also covers negative inputs.",
+    "correspondence": {
+      "conclusion": "For each positive n a normalized series exists. For each such series and admissible shift a family indexed by Fin ρ gives a rational polynomial for each residue, with integer values on all integer inputs and the prescribed determinant equality at every natural input.",
+      "correspondence": "The coefficient of the linear term has constant coefficient one, so the difference of any two solutions is annihilated by a series with constant coefficient one, which is a unit. This identifies all normalized integral solutions with the series defined in the paper.",
+      "definitions": "Equations (1.2)–(1.3) on page 2 and (2.13) with its expansion on page 10 identify the normalized metallic series. Equations (1.4)–(1.5) define the determinant with coefficient index ℓ+a+b and set the size-zero value to one.",
+      "hypotheses": "The parameter n is positive and the natural shift ℓ is at least n+3. Every series in the universal branch satisfies the stated normalization and quadratic over the integer formal power series ring.",
+      "reviewer": "site-review-COEenZxuakIK6Z3fWV56X6Z7ELuPYuRyfyq7BLwkusA",
+      "scope": "The claims cover Conjecture C as posed on page 6. Theorem B at shift n+2 and the unboundedness conjecture recalled immediately before C have their own statements and source positions.",
+      "source_statement": "Conjecture C on page 6 quantifies over every positive metallic parameter and shift at least n+3. It gives the parity-dependent period, the integer-valued rational polynomial family, and the equality in every residue for every nonnegative evaluation index."
+    },
+    "dependencies": "The frozen target imports Mathlib for formal power series, determinant and rational polynomial evaluation. The separate proof citation uses the fixed TrureTuring theorem and the corresponding definitions from that revision.",
+    "domains": "Lean uses natural numbers for the positive parameter, shift, size and evaluation index. Residues lie in Fin ρ, series and determinant entries have integer coefficients, and evaluation is over the rationals with integer inputs and witnesses for integer-valuedness.",
+    "nonvacuity": "The existence conjunct provides a series for every admissible parameter. The shift n+3 is always available, and ρ is positive for positive n, so each family has a residue zero at which the first term is evaluated.",
+    "preparer": "site-publication-a7b3c69a6a38f4d9e337d453a3fc3437c4a51c99",
+    "reviewer": "site-review-COEenZxuakIK6Z3fWV56X6Z7ELuPYuRyfyq7BLwkusA",
+    "source_sha256": "d5841176a28e8e978a50ad1d28ab26772282b140381b8c2010854662bd35e462",
+    "target_digest": "ae13e6c8a10b10d725047ed7d5b06ae56fb7c877f751a656727495bd5c1e8910"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guo-Niu Han",
+      "Emmanuel Pedon"
+    ],
+    "locator": "§1, Conjecture C, p. 6. The shifted and empty Hankel determinants are defined in (1.4)–(1.5), p. 2. See (1.2)–(1.3), p. 2, and (2.13) with the following expansion, p. 10, for the q-integer and the normalized q-metallic series.",
+    "path": "README.md",
+    "prior_credit": "Guo-Niu Han and Emmanuel Pedon pose Conjecture C on p. 6. TrureTuring proves the full conjecture in D5.S3.Combinatorics.MetallicHankel.MetallicHankelResiduePolynomials.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "a7b3c69a6a38f4d9e337d453a3fc3437c4a51c99",
+    "sha256": "d5841176a28e8e978a50ad1d28ab26772282b140381b8c2010854662bd35e462"
+  },
+  "source_digest": "d5841176a28e8e978a50ad1d28ab26772282b140381b8c2010854662bd35e462",
+  "sources": {
+    "README.md": {
+      "sha256": "d5841176a28e8e978a50ad1d28ab26772282b140381b8c2010854662bd35e462"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.PowerSeries.Basic\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Data.Rat.Defs\n\nopen PowerSeries\n\nnoncomputable def HanPedonMetallicHankelQuasipolynomial.linearCoeff (n : ℕ) : PowerSeries ℤ :=\n  (1 + X ^ n) * (1 - X) - X * ∑ i ∈ Finset.range n, X ^ i\n\ndef HanPedonMetallicHankelQuasipolynomial.IsMetallic (n : ℕ) (Φ : PowerSeries ℤ) : Prop :=\n  PowerSeries.constantCoeff Φ = 1 ∧\n    X * Φ ^ 2 + HanPedonMetallicHankelQuasipolynomial.linearCoeff n * Φ = 1\n\nnoncomputable def HanPedonMetallicHankelQuasipolynomial.shiftedHankel\n    (Φ : PowerSeries ℤ) (ℓ j : ℕ) : ℤ :=\n  (Matrix.of fun a b : Fin j => PowerSeries.coeff (ℓ + a + b) Φ).det\n\nopen HanPedonMetallicHankelQuasipolynomial\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∃ Φ : PowerSeries ℤ, IsMetallic n Φ) ∧\n    ∀ Φ : PowerSeries ℤ, IsMetallic n Φ →\n      ∀ ℓ : ℕ, n + 3 ≤ ℓ →\n        let ρ : ℕ := if n % 2 = 0 then 2 * n * (n + 1) else 4 * n * (n + 1)\n        ∃ Q : Fin ρ → Polynomial ℚ,\n          (∀ r : Fin ρ, ∀ z : ℤ, ∃ w : ℤ,\n            Polynomial.eval (z : ℚ) (Q r) = (w : ℚ)) ∧\n          ∀ r : Fin ρ, ∀ m : ℕ,\n            (shiftedHankel Φ ℓ (r.val + m * ρ) : ℚ) =\n              Polynomial.eval (m : ℚ) (Q r)\n",
+    "state": "preparing",
+    "target_digest": "ae13e6c8a10b10d725047ed7d5b06ae56fb7c877f751a656727495bd5c1e8910"
+  },
+  "target_id": "proposition"
+}
